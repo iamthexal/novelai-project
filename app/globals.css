@@ -1,0 +1,188 @@
+@import "tailwindcss";
+
+:root {
+  /* Surfaces */
+  --nai-bg: #08090d;
+  --nai-sidebar: #0c0e14;
+  --nai-input: #0e1118;
+  --nai-card: #12151d;
+  --nai-panel: #101520;
+  --nai-modal: #151a24;
+  --nai-lightbox: #0d1017;
+  --nai-imagepane: #060709;
+
+  /* Text */
+  --nai-text: #e7eaf0;
+  --nai-text-2: #c6ccd8;
+  --nai-text-3: #d3d8e2;
+  --nai-muted: #8b93a3;
+  --nai-muted-2: #6b7385;
+  --nai-muted-3: #5a6273;
+  --nai-faint: #4f5666;
+
+  /* Accent */
+  --nai-accent: #37dcc8;
+  --nai-accent-grad: linear-gradient(140deg, #37dcc8, #2fbcb0);
+  --nai-accent-ink: #0a2925;
+  --nai-gold: #fbbf24;
+
+  /* Danger */
+  --nai-danger-icon: #ff7a7a;
+  --nai-danger: #e5484d;
+  --nai-danger-hover: #f05a5f;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+}
+
+body {
+  font-family: var(--font-manrope), system-ui, sans-serif;
+  background: var(--nai-bg);
+  color: var(--nai-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: rgba(55, 220, 200, 0.28);
+}
+
+.nai-scroll::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+.nai-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.09);
+  border-radius: 20px;
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+
+.nai-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.16);
+  background-clip: content-box;
+}
+
+@keyframes naiFade {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes naiPop {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes naiToast {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 12px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+/* Hover/focus affordances the prototype expressed via style-hover attributes. */
+.nai-hover-row:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.nai-hover-row-soft:hover {
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.nai-hover-tile:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--nai-text-2);
+}
+
+.nai-hover-menu:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.nai-hover-list:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.nai-hover-bright:hover {
+  filter: brightness(1.07);
+}
+
+.nai-hover-bright-1:hover {
+  filter: brightness(1.1);
+}
+
+.nai-card:hover {
+  border-color: rgba(55, 220, 200, 0.45) !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.nai-glass-btn:hover {
+  background: rgba(20, 24, 34, 0.95) !important;
+  color: #fff;
+}
+
+.nai-nav-btn:hover {
+  background: rgba(24, 28, 38, 0.95) !important;
+}
+
+.nai-icon-btn:hover {
+  background: rgba(255, 255, 255, 0.1) !important;
+  color: #fff;
+}
+
+.nai-menu-btn:hover {
+  background: #141824 !important;
+  color: #fff;
+}
+
+.nai-input:focus {
+  border-color: rgba(55, 220, 200, 0.5) !important;
+  background: #101520 !important;
+}
+
+.nai-seed:hover {
+  border-color: rgba(55, 220, 200, 0.4) !important;
+}
+
+.nai-edit-link:hover {
+  color: #5ff0dd !important;
+}
+
+.nai-dashed:hover {
+  border-color: rgba(55, 220, 200, 0.4) !important;
+  color: var(--nai-accent) !important;
+}
+
+.nai-ghost:hover {
+  background: rgba(255, 255, 255, 0.1) !important;
+}
+
+.nai-danger-btn:hover {
+  background: rgba(255, 90, 90, 0.2) !important;
+}
+
+.nai-danger-solid:hover {
+  background: var(--nai-danger-hover) !important;
+}
