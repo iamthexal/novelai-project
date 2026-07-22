@@ -91,6 +91,7 @@ selector in the sidebar to switch between members.
 | `lib/nai/png-meta.ts` | PNG chunk walker that extracts NovelAI metadata. Runs client-side before upload. |
 | `lib/nai/hash.ts` | SHA-256 content hash, the dedupe key. |
 | `lib/data/generations.ts` | All Supabase reads/writes — the replacement for the prototype's IndexedDB layer. |
+| `lib/data/realtime.ts` | Realtime subscription: streams `generations` inserts/updates/deletes into the grid live. |
 | `components/` | UI: sidebar/date tree, masonry grid, lightbox, modals. |
 | `supabase/schema.sql` | Schema, indexes, RLS, Storage bucket + policies. |
 
@@ -102,6 +103,13 @@ selector in the sidebar to switch between members.
 - **Images** are served via short-lived signed URLs and rendered with plain
   `<img>` rather than `next/image`, so the optimizer doesn't cache URLs that
   expire.
+- **Realtime** keeps the shared archive live: `schema.sql` adds `generations`
+  to the `supabase_realtime` publication, and `ArchiveApp` subscribes on mount,
+  so a member importing, favoriting, tagging, or deleting shows up in everyone
+  else's grid without a refresh. The stream is RLS-gated the same as the initial
+  read — subscribers only receive rows their `select` policy allows. Realtime
+  auth is primed with `setAuth()` before subscribing so the cookie-based SSR
+  session doesn't race the first (RLS-gated) subscribe.
 - **The membership check lives in the page, not the proxy.** The Next docs are
   explicit that proxy is for optimistic checks, not data fetching or full
   authorization — so `proxy.ts` only verifies a session exists, and

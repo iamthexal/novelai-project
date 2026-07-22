@@ -257,6 +257,29 @@ alter table public.generations add column search tsvector
   ) stored;
 create index if not exists generations_search_idx on public.generations using gin (search);
 
+-- Realtime: broadcast row changes on `generations` so every connected member's
+-- view stays live. RLS still applies to the stream — a subscriber is only sent
+-- rows its `select` policy (is_member) allows, matching the initial page load.
+--
+-- REPLICA IDENTITY FULL makes DELETE/UPDATE events carry the full old row (the
+-- default sends only the primary key), which is what lets Realtime evaluate RLS
+-- against a deleted row before deciding whether to forward the event.
+alter table public.generations replica identity full;
+
+do $$
+begin
+  if exists (select 1 from pg_publication where pubname = 'supabase_realtime')
+     and not exists (
+       select 1 from pg_publication_tables
+        where pubname = 'supabase_realtime'
+          and schemaname = 'public'
+          and tablename = 'generations'
+     )
+  then
+    alter publication supabase_realtime add table public.generations;
+  end if;
+end $$;
+
 -- Per-day counts for the sidebar tree.
 create or replace view public.generation_days as
 select user_id,
