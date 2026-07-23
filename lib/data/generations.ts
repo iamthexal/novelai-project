@@ -8,7 +8,7 @@ const BUCKET = "generations";
 /** Signed URLs are short-lived; the grid refetches them on load. */
 const SIGNED_URL_TTL = 60 * 60;
 
-export type Row = {
+type Row = {
   id: string;
   user_id: string;
   storage_path: string;
@@ -84,21 +84,6 @@ export async function listGenerations(supabase: SupabaseClient): Promise<Generat
   });
 
   return rows.map((r) => rowToGeneration(r, urlByPath.get(r.storage_path) ?? null));
-}
-
-/**
- * Turn one raw `generations` row into a `Generation`, minting a fresh signed
- * URL for its image. Used for rows that arrive outside the initial load — e.g.
- * a Realtime INSERT from another member — where no URL was fetched up front.
- */
-export async function hydrateGeneration(
-  supabase: SupabaseClient,
-  row: Row,
-): Promise<Generation> {
-  const { data: signed } = await supabase.storage
-    .from(BUCKET)
-    .createSignedUrl(row.storage_path, SIGNED_URL_TTL);
-  return rowToGeneration(row, signed?.signedUrl ?? null);
 }
 
 export async function listMembers(supabase: SupabaseClient): Promise<Member[]> {

@@ -11,7 +11,6 @@ import {
   setFavorite,
   setTags,
 } from "@/lib/data/generations";
-import { subscribeToGenerations } from "@/lib/data/realtime";
 import { scopeTitle } from "@/lib/dates";
 import type { CopyChoice, Density, Generation, Member, Scope } from "@/lib/types";
 import Sidebar from "./Sidebar";
@@ -106,24 +105,6 @@ export default function ArchiveApp({
       cancelled = true;
     };
   }, [supabase, showToast]);
-
-  // Live changes from every member. Handlers reconcile with server truth using
-  // functional updates, so they compose with the optimistic updates elsewhere:
-  // an insert we already applied locally is deduped by id, and an update/delete
-  // we already reflected is a no-op.
-  useEffect(() => {
-    return subscribeToGenerations(supabase, {
-      onInsert: (gen) =>
-        setGenerations((prev) => (prev.some((g) => g.id === gen.id) ? prev : [gen, ...prev])),
-      onUpdate: (row) =>
-        setGenerations((prev) =>
-          prev.map((g) =>
-            g.id === row.id ? { ...g, favorite: row.favorite, tags: row.tags || [] } : g,
-          ),
-        ),
-      onDelete: (id) => setGenerations((prev) => prev.filter((g) => g.id !== id)),
-    });
-  }, [supabase]);
 
   useEffect(() => {
     const onResize = () => {
