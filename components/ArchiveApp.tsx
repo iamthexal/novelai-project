@@ -384,7 +384,11 @@ export default function ArchiveApp({
   /* Render                                                              */
 
   const comfy = density !== "188px";
-  const colWidth = isMobile ? (comfy ? "46%" : "31%") : density;
+  // Mobile keeps a fixed column count; desktop packs as many `density`-wide
+  // columns as fit, each stretching (1fr) to fill the row edge-to-edge.
+  const gridColumns = isMobile
+    ? `repeat(${comfy ? 2 : 3}, minmax(0, 1fr))`
+    : `repeat(auto-fill, minmax(${density}, 1fr))`;
   const canBulkDelete = chosenList.some((im) => im.userId === userId);
 
   const densityBtn = (active: boolean): React.CSSProperties => ({
@@ -613,7 +617,7 @@ export default function ArchiveApp({
           <Grid
             images={filtered}
             archiveEmpty={visible.length === 0}
-            colWidth={colWidth}
+            gridColumns={gridColumns}
             gridPad={isMobile ? "16px 16px 90px" : "22px 30px 70px"}
             selectMode={selectMode}
             chosen={chosen}

@@ -16,7 +16,7 @@ function promptShort(im: Generation): string {
 type Props = {
   images: Generation[];
   archiveEmpty: boolean;
-  colWidth: string;
+  gridColumns: string;
   gridPad: string;
   selectMode: boolean;
   chosen: Record<string, boolean>;
@@ -32,7 +32,7 @@ type Props = {
 export default function Grid({
   images,
   archiveEmpty,
-  colWidth,
+  gridColumns,
   gridPad,
   selectMode,
   chosen,
@@ -79,7 +79,19 @@ export default function Grid({
   }
 
   return (
-    <div style={{ columns: colWidth, columnGap: 14, padding: gridPad }}>
+    // CSS Grid with auto-fill + 1fr tracks: columns always stretch to fill the
+    // full width. (Multi-column's balancing could leave a whole empty column on
+    // the right at wider viewports.) align-items:start keeps each card at its
+    // natural image height instead of stretching to the row.
+    <div
+      style={{
+        display: "grid",
+        gridTemplateColumns: gridColumns,
+        gap: 14,
+        alignItems: "start",
+        padding: gridPad,
+      }}
+    >
       {images.map((im) => {
         const isChosen = !!chosen[im.id];
         const isOwner = im.userId === currentUserId;
@@ -91,8 +103,6 @@ export default function Grid({
             onClick={() => (selectMode ? onToggleChosen(im.id) : onOpen(im.id))}
             className="nai-card"
             style={{
-              breakInside: "avoid",
-              marginBottom: 14,
               position: "relative",
               borderRadius: 13,
               overflow: "hidden",
